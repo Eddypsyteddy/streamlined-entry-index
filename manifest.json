@@ -1,0 +1,15 @@
+{
+  "id": "org.teddy.televisao-de-tubo",
+  "version": "0.1.0",
+  "name": "Tube TV",
+  "description": "A shelf of movies selected in conversation.",
+  "resources": ["catalog"],
+  "types": ["movie"],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "tv-de-tubo",
+      "name": "Tube TV"
+    }
+  ]
+}

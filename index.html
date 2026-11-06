@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Tube TV</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #18251d; color: #f3eee0; }
+    body { max-width: 42rem; margin: 12vh auto; padding: 1.5rem; line-height: 1.6; }
+    h1 { line-height: 1.2; }
+    a { color: #cce1b6; }
+    .install { display: inline-block; background: #cce1b6; color: #18251d; padding: .8rem 1.1rem; border-radius: .6rem; font-weight: 650; text-decoration: none; }
+    input { box-sizing: border-box; width: 100%; padding: .7rem; color: inherit; background: #24362a; border: 1px solid #66785b; border-radius: .4rem; }
+    small { color: #c4c7b9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tube TV</h1>
+    <p>A shelf of movies selected in conversation.</p>
+    <p><a class="install" id="install" href="manifest.json">View addon manifest</a></p>
+    <p>If Stremio does not open, paste the manifest URL into its search bar.</p>
+    <label for="manifest-url">Manifest URL</label>
+    <input id="manifest-url" type="url" readonly value="" aria-label="Addon installation URL">
+    <p><a href="catalog/movie/tv-de-tubo.json">View catalog</a></p>
+    <p><small>Open a movie to see streams from your installed addons.</small></p>
+  </main>
+  <script>
+    const manifestUrl = new URL('manifest.json', window.location.href);
+    document.querySelector('#manifest-url').value = manifestUrl.href;
+    if (manifestUrl.protocol === 'https:' || manifestUrl.hostname === '127.0.0.1') {
+      const install = document.querySelector('#install');
+      install.href = `stremio://${manifestUrl.host}${manifestUrl.pathname}`;
+      install.textContent = 'Install in Stremio';
+    }
+  </script>
+</body>
+</html>
